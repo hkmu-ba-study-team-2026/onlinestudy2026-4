@@ -1,5 +1,5 @@
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
-const MODEL_NAME = "gemini-2.5-flash";
+const MODEL_NAME = "gemini-3.8-flash";
 
 async function getAiRecommendationsFromGemini(restaurantsList, preferences) {
     if (!GEMINI_API_KEY) {

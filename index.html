@@ -494,9 +494,9 @@
         const cuiObj = cuisineMap[preferences?.preferred_cuisine] || { en: "gastronomy", hk: "美饌", cn: "美馔" };
         const budObj = budgetLabelMap[preferences?.budget_tier] || { en: "preferred", hk: "理想消費段", cn: "理想消费段" };
 
-        const fallbackDynamicEn = `matching your preference for ${cuiObj.en} in ${regObj.en} within the ${budObj.en} tier, offering an exceptional eco-conscious dining experience.`;
-        const fallbackDynamicHk = `精準契合您對${regObj.hk}${cuiObj.hk}及${budObj.hk}的期待，帶來兼顧環保理念的高水準饗宴。`;
-        const fallbackDynamicCn = `精准契合您对${regObj.cn}${cuiObj.cn}及${budObj.cn}的期待，带来兼顾环保理念的高水准飨宴。`;
+        const fallbackDynamicEn = `matching your preference for ${cuiObj.en} in ${regObj.en} within the ${budObj.en} tier, offering an exceptional dining experience.`;
+        const fallbackDynamicHk = `配合您對${regObj.hk}${cuiObj.hk}及${budObj.hk}的期待，帶來高水準饗宴。`;
+        const fallbackDynamicCn = `配合您对${regObj.cn}${cuiObj.cn}及${budObj.cn}的期待，带来高水准飨宴。`;
 
         const bodyEn = cleanBody(apiNudgeObj?.en) || fallbackDynamicEn;
         const bodyHk = cleanBody(apiNudgeObj?.["zh-HK"]) || fallbackDynamicHk;
