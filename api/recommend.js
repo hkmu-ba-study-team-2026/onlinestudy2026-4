@@ -35,10 +35,11 @@ ${JSON.stringify(simplifiedRestaurants)}
 1. Filter candidates strictly having an ecoAward (ecoAward != null).
 2. Choose the ONE restaurant that best aligns with user preferences.
 3. Generate personalized, persuasive 1-2 sentence recommendation reason in THREE languages:
-   - "en": English
-   - "zh-HK": Traditional Chinese
-   - "zh-CN": Simplified Chinese
+   - "en": English.
+   - "zh-HK": Traditional Chinese.
+   - "zh-CN": Simplified Chinese.
 Naturally weave in its eco-friendly credentials (e.g., Michelin Green Star, organic farm-to-table, sustainable seafood).
+Directly jump into the nudge recommendation sentence without re-mentioning the restaurant name.
 
 Respond ONLY in valid JSON matching this schema:
 {
