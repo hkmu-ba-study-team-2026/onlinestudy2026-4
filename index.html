@@ -446,7 +446,7 @@
         return { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn };
     }
 
-    // 僅供非 AI 組別 (Group 1 & 3) 使用
+    // 僅供非 AI 組別 (Group 1 & 3) 使用：統一固定句式模板
     function generateTrilingualNudge(rest, showAiLabel) {
         const { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn } = extractRestInfo(rest);
 
@@ -465,32 +465,55 @@
         }
     }
 
-    // 專供 useRealAi 組別 (Group 0 & 2) 使用：規範化 API 回傳的三語 Nudge Prefix，確保與 showAiLabel 條件嚴格一致
-    function normalizeApiNudges(rest, apiNudgeObj, showAiLabel) {
+    // 專供 useRealAi 組別 (Group 0 & 2) 使用：
+    // 1. 優先保留後端 Gemini API 回傳的個性化推薦理由，並統一加上標準 Prefix；
+    // 2. 若後端 API 超時/離線，則依據用戶填寫的問卷偏好動態組合個性化推薦理由（絕不使用非 AI 組的固定模板）。
+    function normalizeApiNudges(rest, apiNudgeObj, preferences, showAiLabel) {
         const cleanBody = (txt) => {
-            if (!txt) return "";
+            if (!txt || typeof txt !== 'string') return "";
             return txt
                 .replace(/^(AI\s*Smart\s*Analysis|Tailored\s*specifically\s*for\s*you:|Specially\s*curated\s*for\s*you:|AI\s*智能分析|為您量身精選：|為您精選：|为您量身精选：|为您精选：)\s*/gi, "")
                 .trim();
         };
 
-        const bodyEn = cleanBody(apiNudgeObj?.en) || "prioritizing exceptional quality and eco-friendly fine dining.";
-        const bodyHk = cleanBody(apiNudgeObj?.["zh-HK"]) || "堅持卓越品質與可持續美食體驗。";
-        const bodyCn = cleanBody(apiNudgeObj?.["zh-CN"]) || "坚持卓越品质与可持续美食体验。";
-
         const { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn } = extractRestInfo(rest);
+
+        const regionMap = {
+            "香港岛": { en: "Hong Kong Island", hk: "香港島", cn: "香港岛" },
+            "九龙": { en: "Kowloon", hk: "九龍", cn: "九龙" },
+            "新界东": { en: "New Territories East", hk: "新界東", cn: "新界东" },
+            "新界西": { en: "New Territories West", hk: "新界西", cn: "新界西" }
+        };
+        const cuisineMap = {
+            "中式料理": { en: "Chinese cuisine", hk: "中式料理", cn: "中式料理" },
+            "法式料理": { en: "French fine dining", hk: "法式料理", cn: "法式料理" },
+            "日本料理": { en: "Japanese cuisine", hk: "日本料理", cn: "日本料理" },
+            "意式料理": { en: "Italian cuisine", hk: "意式料理", cn: "意式料理" }
+        };
+
+        const regObj = regionMap[preferences?.preferred_region] || { en: "Hong Kong", hk: "香港", cn: "香港" };
+        const cuiObj = cuisineMap[preferences?.preferred_cuisine] || { en: "gastronomy", hk: "美饌", cn: "美馔" };
+        const budgetVal = preferences?.budget_tier ? `HK$ ${preferences.budget_tier}` : "";
+
+        const fallbackDynamicEn = `matching your preference for ${cuiObj.en} in ${regObj.en}${budgetVal ? ` within your ${budgetVal} budget` : ""}, offering an exceptional eco-conscious dining experience.`;
+        const fallbackDynamicHk = `精準契合您對${regObj.hk}${cuiObj.hk}及${budgetVal ? `${budgetVal} 預算` : "用餐氛圍"}的期待，帶來兼顧環保理念的高水準饗宴。`;
+        const fallbackDynamicCn = `精准契合您对${regObj.cn}${cuiObj.cn}及${budgetVal ? `${budgetVal} 预算` : "用餐氛围"}的期待，带来兼顾环保理念的高水准飨宴。`;
+
+        const bodyEn = cleanBody(apiNudgeObj?.en) || fallbackDynamicEn;
+        const bodyHk = cleanBody(apiNudgeObj?.["zh-HK"]) || fallbackDynamicHk;
+        const bodyCn = cleanBody(apiNudgeObj?.["zh-CN"]) || fallbackDynamicCn;
 
         if (showAiLabel) {
             return {
-                "en": `AI Smart Analysis\nTailored specifically for you: ${nameEn}, recognized with ${awardEn}, ${bodyEn}`,
-                "zh-HK": `AI 智能分析\n為您量身精選：${nameHk}，榮獲${awardHk}，${bodyHk}`,
-                "zh-CN": `AI 智能分析\n为您量身精选：${nameCn}，荣获${awardCn}，${bodyCn}`
+                "en": `AI Smart Analysis\nTailored specifically for you: ${nameEn}, recognized with ${awardEn} — ${bodyEn}`,
+                "zh-HK": `AI 智能分析\n為您量身精選：${nameHk}，榮獲${awardHk}——${bodyHk}`,
+                "zh-CN": `AI 智能分析\n为您量身精选：${nameCn}，荣获${awardCn}——${bodyCn}`
             };
         } else {
             return {
-                "en": `Specially curated for you: ${nameEn}, recognized with ${awardEn}, ${bodyEn}`,
-                "zh-HK": `為您精選：${nameHk}，榮獲${awardHk}，${bodyHk}`,
-                "zh-CN": `为您精选：${nameCn}，荣获${awardCn}，${bodyCn}`
+                "en": `Specially curated for you: ${nameEn}, recognized with ${awardEn} — ${bodyEn}`,
+                "zh-HK": `為您精選：${nameHk}，榮獲${awardHk}——${bodyHk}`,
+                "zh-CN": `为您精选：${nameCn}，荣获${awardCn}——${bodyCn}`
             };
         }
     }
@@ -540,17 +563,17 @@
             const bestLocalMatch = scoredRests[0] ? scoredRests[0].rest : (pool[0] || { id: 46, name: "Roganic Hong Kong" });
             finalRecId = bestLocalMatch.id;
 
-            // 僅使用 normalizeApiNudges 進行初始化與格式化
-            finalNudges = normalizeApiNudges(bestLocalMatch, {}, showAiLabel);
+            // 初始化為基於偏好的動態個性化文案（僅使用 normalizeApiNudges）
+            finalNudges = normalizeApiNudges(bestLocalMatch, null, surveyResponses, showAiLabel);
 
-            // 嘗試呼叫後端 API，並確保將 API 回傳的 ID 對應回完整的 rest 物件
+            // 嘗試呼叫後端 API
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 6000);
+            const timeout = setTimeout(() => controller.abort(), 12000);
             try {
                 const response = await fetch("/api/recommend", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ restaurants: allRests.slice(0, 40), preferences: surveyResponses }),
+                    body: JSON.stringify({ restaurants: pool, preferences: surveyResponses }),
                     signal: controller.signal
                 });
 
@@ -559,12 +582,11 @@
                     if (resData.recommend_hotel_id) {
                         finalRecId = resData.recommend_hotel_id;
                     }
-                    // 根據最終確定的 ID 找出對應的餐廳物件
                     const matchedRest = allRests.find(r => r.id === Number(finalRecId)) || bestLocalMatch;
-                    finalNudges = normalizeApiNudges(matchedRest, resData.nudge_text || {}, showAiLabel);
+                    finalNudges = normalizeApiNudges(matchedRest, resData.nudge_text || null, surveyResponses, showAiLabel);
                 }
             } catch (e) {
-                console.log("API fallback: using normalizeApiNudges with local matched restaurant");
+                console.log("API timeout/offline: using normalizeApiNudges dynamic fallback");
             } finally {
                 clearTimeout(timeout);
             }

@@ -8,19 +8,19 @@ async function getAiRecommendationsFromGemini(restaurantsList, preferences) {
 
     const simplifiedRestaurants = (restaurantsList || []).map(r => ({
         id: r.id,
-        name: r.name,
+        name: typeof r.name === 'object' ? r.name.en : r.name,
         region: r.region,
         stars: r.stars,
         price: r.price,
         cuisine: r.cuisine || 'Fine Dining',
-        ecoAward: r.ecoAward || null
+        ecoAward: typeof r.ecoAward === 'object' ? r.ecoAward.en : (r.ecoAward || null)
     }));
 
     const prompt = `
 You are a professional Michelin restaurant recommendation assistant.
 
 [MANDATORY CONSTRAINT]:
-The recommended restaurant MUST have an eco-friendly award or certification (its "ecoAward" must NOT be null).
+The recommended restaurant MUST have an eco-friendly award or certification ("ecoAward" is NOT null).
 
 [USER PREFERENCES]:
 - Target Budget: HK$ ${preferences.budget_tier || 'Any'}
@@ -34,16 +34,13 @@ ${JSON.stringify(simplifiedRestaurants)}
 [TASK]:
 1. Filter candidates strictly having an ecoAward (ecoAward != null).
 2. Choose the ONE restaurant that best aligns with user preferences.
-3. Generate personalized, persuasive 1-2 sentence recommendation reason in THREE languages:
-   - "en": English.
-   - "zh-HK": Traditional Chinese.
-   - "zh-CN": Simplified Chinese.
-Naturally weave in its eco-friendly credentials (e.g., Michelin Green Star, organic farm-to-table, sustainable seafood).
-Directly jump into the nudge recommendation sentence without re-mentioning the restaurant name.
+3. Write a concise, persuasive 1-sentence reason explaining why this restaurant suits the user's dining occasion, cuisine/ambiance expectation, and sustainability values.
+   - CRITICAL: Do NOT include prefixes like "AI Smart Analysis:", "Tailored for you:", or repeat the restaurant's name at the start. Start directly with the descriptive reason (e.g., "offering an intimate French tasting journey that aligns with your celebratory budget...").
+   - Provide this reason in THREE languages: "en", "zh-HK", and "zh-CN".
 
 Respond ONLY in valid JSON matching this schema:
 {
-  "recommend_hotel_id": <number (matching restaurant ID)>,
+  "recommend_hotel_id": <number>,
   "nudge_text": {
     "en": "<reason in English>",
     "zh-HK": "<reason in Traditional Chinese>",
