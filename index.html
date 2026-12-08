@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dining Preferences Survey | DineReserve</title>
+    <title>用餐偏好问卷 | DineReserve</title>
     <style>
         :root {
             --bg-color: #f8fafc;
@@ -172,88 +172,89 @@
 
 <div class="container">
     <div class="header-bar">
-        <span class="lead-text" id="t_lead_text">Please answer the questions below</span>
+        <span class="lead-text" id="t_lead_text">请继续填写以下部分</span>
         <div class="lang-switcher">
-            <button type="button" class="lang-btn active" onclick="switchLanguage('en')" id="btn-lang-en">English</button>
+            <button type="button" class="lang-btn" onclick="switchLanguage('en')" id="btn-lang-en">English</button>
             <button type="button" class="lang-btn" onclick="switchLanguage('zh-HK')" id="btn-lang-zh-HK">繁體中文</button>
-            <button type="button" class="lang-btn" onclick="switchLanguage('zh-CN')" id="btn-lang-zh-CN">简体中文</button>
+            <button type="button" class="lang-btn active" onclick="switchLanguage('zh-CN')" id="btn-lang-zh-CN">简体中文</button>
         </div>
     </div>
 
     <form id="surveyForm" onsubmit="handleSubmit(event)">
         <!-- Q1 -->
         <div class="form-group">
-            <label class="question-title">1. <span id="t_q1_title">What is your dining occasion and target budget for this meal?</span><span class="required">*</span></label>
+            <label class="question-title">1. <span id="t_q1_title">这次就餐，你最契合哪种消费心境与用餐场景？</span><span class="required">*</span></label>
             <div class="radio-grid">
-                <label class="option-card"><input type="radio" name="budget_tier" value="Low" required><span id="t_q1_o1">Casual Quick Taste</span></label>
-                <label class="option-card"><input type="radio" name="budget_tier" value="Average" required><span id="t_q1_o2">Authentic Quality Dining</span></label>
-                <label class="option-card"><input type="radio" name="budget_tier" value="Little Bit Above Average" required><span id="t_q1_o3">Refined Gastronomy Experience</span></label>
-                <label class="option-card"><input type="radio" name="budget_tier" value="Premium Expenditure" required><span id="t_q1_o4">Ultimate Celebration Tasting</span></label>
+                <label class="option-card"><input type="radio" name="budget_tier" value="Low" required><span id="t_q1_o1">简单便餐</span></label>
+                <label class="option-card"><input type="radio" name="budget_tier" value="Average" required><span id="t_q1_o2">地道小馆</span></label>
+                <label class="option-card"><input type="radio" name="budget_tier" value="Little Bit Above Average" required><span id="t_q1_o3">精致体验</span></label>
+                <label class="option-card"><input type="radio" name="budget_tier" value="Premium Expenditure" required><span id="t_q1_o4">顶奢品鉴</span></label>
             </div>
         </div>
 
         <!-- Q2 -->
         <div class="form-group">
-            <label class="question-title">2. <span id="t_q2_title">Which geographic district do you prefer for dining?</span><span class="required">*</span></label>
+            <label class="question-title">2. <span id="t_q2_title">你希望在哪一个地理片区就餐？</span><span class="required">*</span></label>
             <div class="radio-grid">
-                <label class="option-card"><input type="radio" name="preferred_region" value="香港岛" required><span id="t_q2_o1">Hong Kong Island</span></label>
-                <label class="option-card"><input type="radio" name="preferred_region" value="九龙" required><span id="t_q2_o2">Kowloon</span></label>
-                <label class="option-card"><input type="radio" name="preferred_region" value="新界东" required><span id="t_q2_o3">New Territories East</span></label>
-                <label class="option-card"><input type="radio" name="preferred_region" value="新界西" required><span id="t_q2_o4">New Territories West</span></label>
+                <label class="option-card"><input type="radio" name="preferred_region" value="香港岛" required><span id="t_q2_o1">香港岛</span></label>
+                <label class="option-card"><input type="radio" name="preferred_region" value="九龙" required><span id="t_q2_o2">九龙</span></label>
+                <label class="option-card"><input type="radio" name="preferred_region" value="新界东" required><span id="t_q2_o3">新界东</span></label>
+                <label class="option-card"><input type="radio" name="preferred_region" value="新界西" required><span id="t_q2_o4">新界西</span></label>
             </div>
         </div>
 
         <!-- Q3 -->
         <div class="form-group">
-            <label class="question-title">3. <span id="t_q3_title">Which cuisine flavor are you most looking forward to?</span><span class="required">*</span></label>
+            <label class="question-title">3. <span id="t_q3_title">本次用餐你最期待体验的菜系风味是？</span><span class="required">*</span></label>
             <div class="radio-grid">
-                <label class="option-card"><input type="radio" name="preferred_cuisine" value="中式料理" required><span id="t_q3_o1">Chinese / Cantonese Cuisine</span></label>
-                <label class="option-card"><input type="radio" name="preferred_cuisine" value="法式料理" required><span id="t_q3_o2">French Fine Dining</span></label>
-                <label class="option-card"><input type="radio" name="preferred_cuisine" value="日本料理" required><span id="t_q3_o3">Japanese Cuisine</span></label>
-                <label class="option-card"><input type="radio" name="preferred_cuisine" value="意式料理" required><span id="t_q3_o4">Italian Cuisine</span></label>
+                <label class="option-card"><input type="radio" name="preferred_cuisine" value="中式料理" required><span id="t_q3_o1">中式料理</span></label>
+                <label class="option-card"><input type="radio" name="preferred_cuisine" value="法式料理" required><span id="t_q3_o2">法式料理</span></label>
+                <label class="option-card"><input type="radio" name="preferred_cuisine" value="日本料理" required><span id="t_q3_o3">日本料理</span></label>
+                <label class="option-card"><input type="radio" name="preferred_cuisine" value="意式料理" required><span id="t_q3_o4">意式料理</span></label>
             </div>
         </div>
 
         <!-- Q4 -->
         <div class="form-group">
             <label class="question-title">
-                4. <span id="t_q4_title">Which exclusive amenities or perks match your needs?</span>
-                <span class="hint-text" id="t_q4_hint">(Multiple choice, or none)</span>
+                4. <span id="t_q4_title">哪些专属设施或就餐礼遇符合你的需求？</span>
+                <span class="hint-text" id="t_q4_hint">(可多选，或全部不选)</span>
             </label>
             <div class="radio-grid">
-                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasPrivateRoom"><span id="t_q4_o1">Private Dining Room</span></label>
-                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasWindowSeat"><span id="t_q4_o2">Window / Scenery View</span></label>
-                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasParking"><span id="t_q4_o3">Valet / Free Parking</span></label>
-                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasSommelier"><span id="t_q4_o4">Sommelier Wine Pairing</span></label>
-                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasSustainable"><span id="t_q4_o5">Organic / Eco Certification</span></label>
+                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasPrivateRoom"><span id="t_q4_o1">独立私密包厢</span></label>
+                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasWindowSeat"><span id="t_q4_o2">浪漫靠窗席位</span></label>
+                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasParking"><span id="t_q4_o3">代客泊车或便利车位</span></label>
+                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasSommelier"><span id="t_q4_o4">餐酒搭配佐餐</span></label>
+                <label class="option-card"><input type="checkbox" name="facility_highlight" value="hasSustainable"><span id="t_q4_o5">有机食材认证</span></label>
             </div>
         </div>
 
         <!-- Q5 -->
         <div class="form-group">
-            <label class="question-title">5. <span id="t_q5_title">I always stay friendly and courteous with other people.</span><span class="required">*</span></label>
+            <label class="question-title">5. <span id="t_q5_title">我对待他人始终保持友好与礼貌。</span><span class="required">*</span></label>
             <div class="likert-grid" id="grid_q5"></div>
         </div>
 
         <!-- Q6 -->
         <div class="form-group">
-            <label class="question-title">6. <span id="t_q6_title">I am always polite and considerate of others.</span><span class="required">*</span></label>
+            <label class="question-title">6. <span id="t_q6_title">我总是对他人彬彬有礼、体贴周到。</span><span class="required">*</span></label>
             <div class="likert-grid" id="grid_q6"></div>
         </div>
 
         <!-- Q7 -->
         <div class="form-group">
-            <label class="question-title">7. <span id="t_q7_title">It is difficult to admit my mistakes openly to others.</span><span class="required">*</span></label>
+            <label class="question-title">7. <span id="t_q7_title">坦诚地向他人承认自己的错误对我来说很难。</span><span class="required">*</span></label>
             <div class="likert-grid" id="grid_q7"></div>
         </div>
 
-        <button type="submit" id="submitBtn" class="submit-btn">Submit Survey & View Recommendation</button>
+        <button type="submit" id="submitBtn" class="submit-btn">提交问卷并查看推荐</button>
     </form>
 </div>
 
 <script>
     let currentPID = "";
-    let currentLang = localStorage.getItem("site_lang") || "en";
+    // 默认语言改为 zh-CN (简体中文)
+    let currentLang = localStorage.getItem("site_lang") || "zh-CN";
     const surveyEntryTime = new Date().toISOString();
 
     const SURVEY_I18N = {
@@ -298,7 +299,7 @@
     };
 
     function renderLikert(qName, containerId) {
-        const labels = LIKERT_7_OPTIONS[currentLang] || LIKERT_7_OPTIONS["en"];
+        const labels = LIKERT_7_OPTIONS[currentLang] || LIKERT_7_OPTIONS["zh-CN"];
         const container = document.getElementById(containerId);
         if (!container) return;
         const currentSelected = document.querySelector(`input[name="${qName}"]:checked`)?.value;
@@ -318,6 +319,7 @@
     function switchLanguage(lang) {
         currentLang = lang;
         localStorage.setItem("site_lang", lang);
+        document.documentElement.lang = lang;
         document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
         const activeBtn = document.getElementById(`btn-lang-${lang}`);
         if (activeBtn) activeBtn.classList.add("active");
@@ -441,7 +443,6 @@
         return { nameEn, nameHk, nameCn };
     }
 
-    // 僅供非 AI 組別 (Group 1 & 3) 使用：統一固定句式模板
     function generateTrilingualNudge(rest, showAiLabel) {
         const { nameEn, nameHk, nameCn } = extractRestInfo(rest);
 
@@ -460,12 +461,11 @@
         }
     }
 
-    // 專供 useRealAi 組別 (Group 0 & 2) 使用：完全基於語意價格段標籤與偏好生成，不含數字價格比對
     function normalizeApiNudges(rest, apiNudgeObj, preferences, showAiLabel) {
         const cleanBody = (txt) => {
             if (!txt || typeof txt !== 'string') return "";
             return txt
-                .replace(/^(AI\s*Smart\s*Analysis|Tailored\s*specifically\s*for\s*you:|Specially\s*curated\s*for\s*you:|AI\s*智能分析|為您精選：|為您精選：|为您精选：|为您精选：)\s*/gi, "")
+                .replace(/^(AI\s*Smart\s*Analysis|Tailored\s*specifically\s*for\s*you:|Specially\s*curated\s*for\s*you:|AI\s*智能分析|為您精選：|为您精选：)\s*/gi, "")
                 .trim();
         };
 
@@ -526,7 +526,6 @@
         const formData = new FormData(event.target);
         const selectedFacilities = Array.from(document.querySelectorAll('input[name="facility_highlight"]:checked')).map(cb => cb.value);
 
-        // 直接保存文字消費段標籤 ("Low", "Average", "Little Bit Above Average", "Premium Expenditure")
         const budgetTierStr = (formData.get("budget_tier") || "").trim();
 
         const surveyResponses = {
@@ -551,7 +550,6 @@
             const ecoCandidates = allRests.filter(r => Boolean(r.ecoAward) || Boolean(r.hasSustainable));
             const pool = ecoCandidates.length > 0 ? ecoCandidates : allRests;
 
-            // 本地備援評分（僅比對地區、菜系與設施，完全移除硬性數字價格換算）
             let scoredRests = pool.map(r => {
                 let score = 0;
                 if (r.region === surveyResponses.preferred_region) score += 50;
@@ -564,10 +562,8 @@
             const bestLocalMatch = scoredRests[0] ? scoredRests[0].rest : (pool[0] || { id: 46, name: "Roganic Hong Kong" });
             finalRecId = bestLocalMatch.id;
 
-            // 初始化為基於語意偏好的動態文案
             finalNudges = normalizeApiNudges(bestLocalMatch, null, surveyResponses, showAiLabel);
 
-            // 精簡傳給 AI 的候選餐廳清單（僅提供語意星級與價格段參考，供 AI 自行匹配用戶想要的價格段）
             const lightweightPool = pool.map(r => ({
                 id: r.id,
                 name: typeof r.name === 'object' ? r.name.en : r.name,

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DineReserve - Hong Kong Michelin & Signature Dining</title>
+    <title>DineReserve - 香港米其林与精选餐厅预订平台</title>
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -184,41 +184,41 @@
 <header>
     <div class="navbar">
         <a href="#" class="logo"><i class="fa-solid fa-utensils"></i> DineReserve<span>.com</span></a>
-        <!-- 兩文三語切換器 (預設 en) -->
+        <!-- 兩文三語切換器 (預設 zh-CN) -->
         <div class="lang-switcher">
-            <button class="lang-btn active" onclick="switchLanguage('en')" id="btn-lang-en">English</button>
+            <button class="lang-btn" onclick="switchLanguage('en')" id="btn-lang-en">English</button>
             <button class="lang-btn" onclick="switchLanguage('zh-HK')" id="btn-lang-zh-HK">繁體中文</button>
-            <button class="lang-btn" onclick="switchLanguage('zh-CN')" id="btn-lang-zh-CN">简体中文</button>
+            <button class="lang-btn active" onclick="switchLanguage('zh-CN')" id="btn-lang-zh-CN">简体中文</button>
         </div>
     </div>
 </header>
 
 <div class="hero-search-wrapper">
     <div class="search-container">
-        <h1 class="hero-title" id="t_hero_title">Explore 80 Michelin & Signature Restaurants in Hong Kong</h1>
+        <h1 class="hero-title" id="t_hero_title">探索中国香港 80 间米其林与精选餐厅</h1>
         <div class="search-box">
             <div class="search-field">
                 <i class="fa-solid fa-location-dot"></i>
                 <div class="search-field-content">
-                    <span class="search-label" id="t_label_district">District / Restaurant Name</span>
-                    <input type="text" id="keywordInput" class="search-input" placeholder="Search by name or cuisine" oninput="filterRestaurants()">
+                    <span class="search-label" id="t_label_district">地区 / 餐厅名称</span>
+                    <input type="text" id="keywordInput" class="search-input" placeholder="输入餐厅名称或菜系" oninput="filterRestaurants()">
                 </div>
             </div>
             <div class="search-field">
                 <i class="fa-regular fa-clock"></i>
                 <div class="search-field-content">
-                    <span class="search-label" id="t_label_time">Dining Time</span>
-                    <input type="text" class="search-input" id="t_val_time" value="Jan 20, 2027 19:30 (Dinner)">
+                    <span class="search-label" id="t_label_time">就餐时间</span>
+                    <input type="text" class="search-input" id="t_val_time" value="2027年1月20日 19:30 (晚市)">
                 </div>
             </div>
             <div class="search-field">
                 <i class="fa-solid fa-user-group"></i>
                 <div class="search-field-content">
-                    <span class="search-label" id="t_label_guests">Guests</span>
-                    <input type="text" class="search-input" id="t_val_guests" value="2 Adults">
+                    <span class="search-label" id="t_label_guests">人数</span>
+                    <input type="text" class="search-input" id="t_val_guests" value="2 位成人">
                 </div>
             </div>
-            <button class="btn-search" onclick="filterRestaurants()"><i class="fa-solid fa-magnifying-glass"></i> <span id="t_btn_search">Search</span></button>
+            <button class="btn-search" onclick="filterRestaurants()"><i class="fa-solid fa-magnifying-glass"></i> <span id="t_btn_search">搜索餐厅</span></button>
         </div>
     </div>
 </div>
@@ -226,61 +226,61 @@
 <main class="main-layout">
     <aside class="filters-sidebar">
         <div class="filter-header">
-            <h3><i class="fa-solid fa-sliders"></i> <span id="t_filter_title">Filters</span></h3>
-            <button onclick="resetFilters()" style="border:none;background:none;color:var(--primary);cursor:pointer;font-weight:600;font-size:0.82rem;" id="t_filter_reset">Reset All</button>
+            <h3><i class="fa-solid fa-sliders"></i> <span id="t_filter_title">条件筛选</span></h3>
+            <button onclick="resetFilters()" style="border:none;background:none;color:var(--primary);cursor:pointer;font-weight:600;font-size:0.82rem;" id="t_filter_reset">重置所有</button>
         </div>
 
         <!-- 人均預算滑塊 -->
         <div class="filter-group">
-            <div class="filter-title"><span id="t_budget_cap">Budget Limit</span><span id="priceRangeLabel">Max HK$ 2,000</span></div>
+            <div class="filter-title"><span id="t_budget_cap">人均预算上限</span><span id="priceRangeLabel">最高 HK$ 2,000</span></div>
             <input type="range" id="priceRange" class="price-range-slider" min="200" max="2000" step="50" value="2000" oninput="updatePriceFilter(this.value)">
         </div>
 
         <!-- 餐廳評級 -->
         <div class="filter-group">
-            <div class="filter-title" id="t_rating_title">Restaurant Rating</div>
-            <label class="filter-checkbox"><input type="checkbox" name="star" value="5" onchange="filterRestaurants()"><span id="t_star_5">3 Michelin Stars</span><span class="count" id="count-star-5"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="star" value="4" onchange="filterRestaurants()"><span id="t_star_4">2 Michelin Stars</span><span class="count" id="count-star-4"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="star" value="3" onchange="filterRestaurants()"><span id="t_star_3">1 Michelin Star</span><span class="count" id="count-star-3"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="star" value="2" onchange="filterRestaurants()"><span id="t_star_2">Selected Signature</span><span class="count" id="count-star-2"></span></label>
+            <div class="filter-title" id="t_rating_title">餐厅评级</div>
+            <label class="filter-checkbox"><input type="checkbox" name="star" value="5" onchange="filterRestaurants()"><span id="t_star_5">米其林三星</span><span class="count" id="count-star-5"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="star" value="4" onchange="filterRestaurants()"><span id="t_star_4">米其林二星</span><span class="count" id="count-star-4"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="star" value="3" onchange="filterRestaurants()"><span id="t_star_3">米其林一星</span><span class="count" id="count-star-3"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="star" value="2" onchange="filterRestaurants()"><span id="t_star_2">经济级精选</span><span class="count" id="count-star-2"></span></label>
         </div>
 
         <!-- 地區分佈 (動態依語言更新) -->
         <div class="filter-group">
-            <div class="filter-title"><span id="t_region_title">Region</span></div>
-            <label class="filter-checkbox"><input type="checkbox" name="region" value="香港岛" onchange="filterRestaurants()"><span id="lbl_reg_hk">Hong Kong Island</span><span class="count" id="count-region-hk"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="region" value="九龙" onchange="filterRestaurants()"><span id="lbl_reg_kln">Kowloon</span><span class="count" id="count-region-kln"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="region" value="新界东" onchange="filterRestaurants()"><span id="lbl_reg_nte">New Territories East</span><span class="count" id="count-region-nte"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="region" value="新界西" onchange="filterRestaurants()"><span id="lbl_reg_ntw">New Territories West</span><span class="count" id="count-region-ntw"></span></label>
+            <div class="filter-title"><span id="t_region_title">地区分布</span></div>
+            <label class="filter-checkbox"><input type="checkbox" name="region" value="香港岛" onchange="filterRestaurants()"><span id="lbl_reg_hk">香港岛</span><span class="count" id="count-region-hk"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="region" value="九龙" onchange="filterRestaurants()"><span id="lbl_reg_kln">九龙</span><span class="count" id="count-region-kln"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="region" value="新界东" onchange="filterRestaurants()"><span id="lbl_reg_nte">新界东</span><span class="count" id="count-region-nte"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="region" value="新界西" onchange="filterRestaurants()"><span id="lbl_reg_ntw">新界西</span><span class="count" id="count-region-ntw"></span></label>
         </div>
 
         <!-- 菜系風味 (動態依語言更新) -->
         <div class="filter-group">
-            <div class="filter-title"><span id="t_cuisine_title">Cuisine</span></div>
-            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="中式料理" onchange="filterRestaurants()"><span id="lbl_cui_chinese">Chinese Cuisine</span><span class="count" id="count-cui-canton"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="法式料理" onchange="filterRestaurants()"><span id="lbl_cui_french">French Fine Dining</span><span class="count" id="count-cui-french"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="日本料理" onchange="filterRestaurants()"><span id="lbl_cui_japanese">Japanese Cuisine</span><span class="count" id="count-cui-japan"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="意式料理" onchange="filterRestaurants()"><span id="lbl_cui_italian">Italian Cuisine</span><span class="count" id="count-cui-italian"></span></label>
+            <div class="filter-title"><span id="t_cuisine_title">菜系风味</span></div>
+            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="中式料理" onchange="filterRestaurants()"><span id="lbl_cui_chinese">中式料理</span><span class="count" id="count-cui-canton"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="法式料理" onchange="filterRestaurants()"><span id="lbl_cui_french">法式料理</span><span class="count" id="count-cui-french"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="日本料理" onchange="filterRestaurants()"><span id="lbl_cui_japanese">日本料理</span><span class="count" id="count-cui-japan"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" name="cuisine" value="意式料理" onchange="filterRestaurants()"><span id="lbl_cui_italian">意式料理</span><span class="count" id="count-cui-italian"></span></label>
         </div>
 
         <!-- 特色設施與認證 -->
         <div class="filter-group" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
-            <div class="filter-title" id="t_facility_title">Facilities & Badges</div>
-            <label class="filter-checkbox"><input type="checkbox" id="filterPrivateRoom" onchange="filterRestaurants()"><span id="t_fac_room">Private Dining Room</span><span class="count" id="count-privateRoom"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" id="filterWindowSeat" onchange="filterRestaurants()"><span id="t_fac_window">Window / Scenery View</span><span class="count" id="count-windowSeat"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" id="filterParking" onchange="filterRestaurants()"><span id="t_fac_park">Valet / Free Parking</span><span class="count" id="count-parking"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" id="filterSommelier" onchange="filterRestaurants()"><span id="t_fac_wine">Sommelier Wine Pairing</span><span class="count" id="count-sommelier"></span></label>
-            <label class="filter-checkbox"><input type="checkbox" id="filterSustainable" onchange="filterRestaurants()"><span id="t_fac_eco">Organic & Eco Badge</span><span class="count" id="count-sustainable"></span></label>
+            <div class="filter-title" id="t_facility_title">特色设施与认证</div>
+            <label class="filter-checkbox"><input type="checkbox" id="filterPrivateRoom" onchange="filterRestaurants()"><span id="t_fac_room">私密独立包厢</span><span class="count" id="count-privateRoom"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" id="filterWindowSeat" onchange="filterRestaurants()"><span id="t_fac_window">靠窗景观</span><span class="count" id="count-windowSeat"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" id="filterParking" onchange="filterRestaurants()"><span id="t_fac_park">代客泊车 / 免费停车</span><span class="count" id="count-parking"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" id="filterSommelier" onchange="filterRestaurants()"><span id="t_fac_wine">餐酒搭配</span><span class="count" id="count-sommelier"></span></label>
+            <label class="filter-checkbox"><input type="checkbox" id="filterSustainable" onchange="filterRestaurants()"><span id="t_fac_eco">有机食材认证</span><span class="count" id="count-sustainable"></span></label>
         </div>
     </aside>
 
     <section class="results-section">
         <div class="sort-bar">
-            <div><span id="t_results_label">Results: </span><span style="font-weight:700;" id="restaurantCount">80 Fine Dining Restaurants</span></div>
+            <div><span id="t_results_label">搜索结果：</span><span style="font-weight:700;" id="restaurantCount">80 间精选餐厅</span></div>
             <div class="sort-options">
-                <button class="sort-btn" onclick="sortRestaurants('priceAsc', this)" id="t_sort_price_asc">Price: Low to High</button>
-                <button class="sort-btn" onclick="sortRestaurants('priceDesc', this)" id="t_sort_price_desc">Price: High to Low</button>
-                <button class="sort-btn" onclick="sortRestaurants('rating', this)" id="t_sort_rating">Highest Rated</button>
+                <button class="sort-btn" onclick="sortRestaurants('priceAsc', this)" id="t_sort_price_asc">人均：低至高</button>
+                <button class="sort-btn" onclick="sortRestaurants('priceDesc', this)" id="t_sort_price_desc">人均：高至低</button>
+                <button class="sort-btn" onclick="sortRestaurants('rating', this)" id="t_sort_rating">评分最高</button>
             </div>
         </div>
         <div id="restaurantListContainer" style="display: flex; flex-direction: column; gap: 1.15rem;"></div>
@@ -311,14 +311,14 @@
                             <span id="modalAiRecEcoText"></span>
                         </div>
                     </div>
-                    <div style="margin-top:6px;"><span style="font-size:1.25rem; font-weight:800; color:var(--accent);" id="modalAiRecPrice"></span><span style="font-size:0.75rem; color:var(--text-muted);" id="t_per_person"> /person</span></div>
+                    <div style="margin-top:6px;"><span style="font-size:1.25rem; font-weight:800; color:var(--accent);" id="modalAiRecPrice"></span><span style="font-size:0.75rem; color:var(--text-muted);" id="t_per_person"> /位起</span></div>
                 </div>
             </div>
             <button class="btn-search" style="width:100%;" onclick="acceptRecommendation()" id="t_btn_view_rec">
-                <i class="fa-solid fa-bell-concierge"></i> View Recommended Menu
+                <i class="fa-solid fa-bell-concierge"></i> 查看推荐专属套餐
             </button>
             <button onclick="dismissRecommendation()" style="background:transparent;border:1px solid #cbd5e1;padding:0.6rem;border-radius:8px;cursor:pointer;color:var(--text-muted);font-weight:600;font-size:0.85rem;" id="t_btn_dismiss">
-                Browse All Restaurants
+                浏览全部餐厅清单
             </button>
         </div>
     </div>
@@ -339,13 +339,13 @@
 <div class="modal-overlay" id="checkoutModal">
     <div class="modal-container" style="max-width: 780px;">
         <div class="modal-header">
-            <h2 class="modal-header-title" id="t_checkout_header"><i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> Reserve Table & Confirm Booking</h2>
+            <h2 class="modal-header-title" id="t_checkout_header"><i class="fa-solid fa-shield-halved" style="color:var(--primary);"></i> 锁定餐位与预订确认</h2>
             <button class="btn-close-modal" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="modal-body" style="padding: 1.75rem;">
             <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:1.5rem; align-items: start;">
                 <div>
-                    <h4 style="margin-bottom:0.8rem; font-size: 0.95rem;" id="t_guest_info_title">Guest Information</h4>
+                    <h4 style="margin-bottom:0.8rem; font-size: 0.95rem;" id="t_guest_info_title">预订人资料</h4>
                     <input type="text" id="guestName" value="Alex Wong" style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:0.8rem;font-size:0.9rem;">
                     <input type="email" id="guestEmail" value="alex.wong@example.com" style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:0.8rem;font-size:0.9rem;">
                     <input type="tel" id="guestPhone" value="+852 9123 4567" style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:6px;font-size:0.9rem;">
@@ -355,11 +355,11 @@
                         <h4 id="checkoutRestName" style="font-size: 1.05rem; font-weight: 800; color: var(--text-main);"></h4>
                         <p id="checkoutMenuName" style="font-size:0.82rem;color:var(--text-muted);margin:8px 0 16px 0;line-height:1.4;"></p>
                         <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #cbd5e1;padding-top:12px;">
-                            <span style="font-size:0.85rem;font-weight:600;color:var(--text-secondary);" id="t_total_paid_label">Total Paid (2 guests incl. service fee)</span>
+                            <span style="font-size:0.85rem;font-weight:600;color:var(--text-secondary);" id="t_total_paid_label">实付总额 (2位含服务费)</span>
                             <span style="color:var(--accent);font-size:1.35rem;font-weight:800;" id="checkoutTotalPrice">HK$ 0</span>
                         </div>
                     </div>
-                    <button class="btn-confirm-pay" type="button" onclick="confirmBooking()" id="t_btn_confirm_pay">Confirm & Secure Table</button>
+                    <button class="btn-confirm-pay" type="button" onclick="confirmBooking()" id="t_btn_confirm_pay">确认并锁定餐位</button>
                 </div>
             </div>
         </div>
@@ -384,7 +384,7 @@
                 </div>
             </div>
         </div>
-        <button class="btn-search" style="width:100%;margin-top:10px;padding:0.55rem;font-size:0.88rem;font-weight:800;" onclick="acceptRecommendation()" id="t_btn_floating_book">Book Recommended Menu</button>
+        <button class="btn-search" style="width:100%;margin-top:10px;padding:0.55rem;font-size:0.88rem;font-weight:800;" onclick="acceptRecommendation()" id="t_btn_floating_book">立即预订推荐套餐</button>
     </div>
 </div>
 
@@ -394,34 +394,34 @@
         <div style="width:64px;height:64px;border-radius:50%;background:#e0f2fe;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:2rem;">
             <i class="fa-solid fa-clipboard-check"></i>
         </div>
-        <h2 style="font-size:1.5rem;font-weight:800;" id="t_exit_title">Reservation Successfully Completed</h2>
+        <h2 style="font-size:1.5rem;font-weight:800;" id="t_exit_title">模拟预订已成功完成</h2>
         <div class="alert-warning-card">
-            <div style="color:#b91c1c;font-weight:800;margin-bottom:0.4rem;" id="t_exit_warn_title"><i class="fa-solid fa-triangle-exclamation"></i> [IMPORTANT] Verification Steps Required</div>
+            <div style="color:#b91c1c;font-weight:800;margin-bottom:0.4rem;" id="t_exit_warn_title"><i class="fa-solid fa-triangle-exclamation"></i> 【重要警告】必须完成以下核验步骤</div>
             <ol style="padding-left:1.2rem;font-size:0.85rem;color:#334155;line-height:1.6;" id="t_exit_warn_list">
-                <li>Please make sure to click below to <strong>copy your Participant ID</strong>.</li>
-                <li>Switch back to your <strong>original survey tab</strong>, paste this ID into the corresponding field, and complete the survey.</li>
+                <li>请务必点击下方按钮<strong>复制您的专属个人 ID</strong>。</li>
+                <li>请<strong>自行切换回原本的问卷主页分页面</strong>，在相应题目中<strong>贴上此 ID</strong> 继续完成作答。</li>
             </ol>
         </div>
         <div style="width:100%;">
-            <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:0.4rem;" id="t_exit_id_label">Your 32-Digit Participant ID:</span>
+            <span style="font-size:0.88rem;font-weight:700;display:block;margin-bottom:0.4rem;" id="t_exit_id_label">您的 32 位个人识别码 (Participant ID):</span>
             <div class="id-copy-container">
                 <span class="id-display-text" id="exitParticipantIDText">Loading ID...</span>
-                <button class="btn-blue-copy" type="button" id="btnCopyID" onclick="copyParticipantID()"><i class="fa-regular fa-copy"></i> <span id="t_btn_copy">Copy ID</span></button>
+                <button class="btn-blue-copy" type="button" id="btnCopyID" onclick="copyParticipantID()"><i class="fa-regular fa-copy"></i> <span id="t_btn_copy">复制ID</span></button>
             </div>
         </div>
         <div class="summary-detail-box">
-            <div><strong id="t_sum_rest">Selected Restaurant:</strong> <span id="summaryRestName">--</span></div>
-            <div><strong id="t_sum_menu">Selected Tasting Menu:</strong> <span id="summaryMenuName">--</span></div>
-            <div><strong id="t_sum_ref">Booking Reference:</strong> <span id="summaryBookingRef" style="font-family: monospace; font-weight:700;">--</span></div>
-            <div><strong id="t_sum_paid">Total Paid:</strong> <span style="color:#ea580c;font-weight:800;" id="summaryTotalPaid">--</span></div>
+            <div><strong id="t_sum_rest">最终选定餐厅：</strong><span id="summaryRestName">--</span></div>
+            <div><strong id="t_sum_menu">所选品鉴套餐：</strong><span id="summaryMenuName">--</span></div>
+            <div><strong id="t_sum_ref">订单确认编号：</strong><span id="summaryBookingRef" style="font-family: monospace; font-weight:700;">--</span></div>
+            <div><strong id="t_sum_paid">模拟实付金额：</strong><span style="color:#ea580c;font-weight:800;" id="summaryTotalPaid">--</span></div>
         </div>
     </div>
 </div>
 
 <script>
     const RETURN_HOME_URL = "index.html";
-    // 預設語言為英文 en
-    let currentLang = localStorage.getItem("site_lang") || "en";
+    // 預設語言為簡體中文 zh-CN
+    let currentLang = localStorage.getItem("site_lang") || "zh-CN";
 
     // 全站兩文三語翻譯字典
     const UI_TEXT = {
@@ -443,13 +443,11 @@
         "star_3": { "en": "1 Michelin Star", "zh-HK": "米芝蓮一星", "zh-CN": "米其林一星" },
         "star_2": { "en": "Selected Signature", "zh-HK": "經濟級精選", "zh-CN": "经济级精选" },
         "region_title": { "en": "Region", "zh-HK": "地區分佈", "zh-CN": "地区分布" },
-        // 地區選項 (連動左側 Panel)
         "reg_hk": { "en": "Hong Kong Island", "zh-HK": "香港島", "zh-CN": "香港岛" },
         "reg_kln": { "en": "Kowloon", "zh-HK": "九龍", "zh-CN": "九龙" },
         "reg_nte": { "en": "New Territories East", "zh-HK": "新界東", "zh-CN": "新界东" },
         "reg_ntw": { "en": "New Territories West", "zh-HK": "新界西", "zh-CN": "新界西" },
         "cuisine_title": { "en": "Cuisine", "zh-HK": "菜系風味", "zh-CN": "菜系风味" },
-        // 菜系選項 (連動左側 Panel)
         "cui_chinese": { "en": "Chinese Cuisine", "zh-HK": "中式料理", "zh-CN": "中式料理" },
         "cui_french": { "en": "French Fine Dining", "zh-HK": "法式料理", "zh-CN": "法式料理" },
         "cui_japanese": { "en": "Japanese Cuisine", "zh-HK": "日本料理", "zh-CN": "日本料理" },
@@ -492,12 +490,13 @@
     function getI18nVal(obj) {
         if (!obj) return "";
         if (typeof obj === 'string') return obj;
-        return obj[currentLang] || obj["en"] || obj["zh-HK"] || obj["zh-CN"] || "";
+        return obj[currentLang] || obj["zh-CN"] || obj["zh-HK"] || obj["en"] || "";
     }
 
     function switchLanguage(lang) {
         currentLang = lang;
         localStorage.setItem("site_lang", lang);
+        document.documentElement.lang = lang;
         document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
         const activeBtn = document.getElementById(`btn-lang-${lang}`);
         if (activeBtn) activeBtn.classList.add("active");
@@ -543,14 +542,12 @@
         setT("t_star_3", "star_3");
         setT("t_star_2", "star_2");
 
-        // 【核心修復 1】：完整連動左側 Panel 的地區選項標籤
         setT("t_region_title", "region_title");
         setT("lbl_reg_hk", "reg_hk");
         setT("lbl_reg_kln", "reg_kln");
         setT("lbl_reg_nte", "reg_nte");
         setT("lbl_reg_ntw", "reg_ntw");
 
-        // 【核心修復 2】：完整連動左側 Panel 的菜系選項標籤
         setT("t_cuisine_title", "cuisine_title");
         setT("lbl_cui_chinese", "cui_chinese");
         setT("lbl_cui_french", "cui_french");
@@ -625,7 +622,6 @@
         fac_sustainable: false
     };
 
-    // 記錄各 Filter 的總點擊/操作次數
     const filterClickCounts = {};
     Object.keys(filterInteractionLog).forEach(k => filterClickCounts[k] = 0);
 
@@ -699,7 +695,6 @@
         }).join('');
     }
 
-    // 【核心修復 3】：支援三語 Nudge Text 解析與當前語言即時渲染
     function setupAiModals() {
         const dataList = (typeof restaurantsData !== 'undefined' && Array.isArray(restaurantsData)) ? restaurantsData : [];
         if (dataList.length === 0) return;
@@ -726,41 +721,38 @@
             ecoBox.style.display = "none";
         }
 
-        // 解析來自 localStorage 的三語 Nudge Text 物件
         let rawNudge = "";
         try {
             const storedJson = localStorage.getItem('ai_nudge_text_json');
             if (storedJson) {
                 const parsed = JSON.parse(storedJson);
-                rawNudge = parsed[currentLang] || parsed["en"] || parsed["zh-HK"] || parsed["zh-CN"];
+                rawNudge = parsed[currentLang] || parsed["zh-CN"] || parsed["zh-HK"] || parsed["en"];
             }
         } catch(e) {}
 
-        // 保底使用一般存儲或依當前語言動態合成預設推薦文案
         if (!rawNudge) {
             rawNudge = localStorage.getItem('ai_nudge_text');
         }
-        if (!rawNudge || rawNudge.includes("为您精心甄选") && currentLang !== "zh-CN") {
-            const awardTxt = restEco || (currentLang === 'en' ? 'Certified Sustainable Dining' : '獲香港可持續發展綠色餐飲最高級別環保認證');
+        if (!rawNudge) {
+            const awardTxt = restEco || (currentLang === 'en' ? 'Certified Sustainable Dining' : '获香港可持续发展绿色餐饮最高级别环保认证');
             if (SHOW_AI_LABEL) {
                 rawNudge = currentLang === 'en'
-                    ? `AI Smart Analysis\\nTailored specifically for you: ${restName}, recognized with ${awardTxt}, prioritizing exceptional quality and eco-friendly fine dining.`
+                    ? `AI Smart Analysis\\nRecommend the sustainable restaurant for you: ${restName}, prioritizing good quality and eco-friendly dining experience.`
                     : (currentLang === 'zh-HK'
-                        ? `AI 智能分析\\n為您量身精選：${restName}，榮獲${awardTxt}，堅持卓越品質與可持續美食體驗。`
-                        : `AI 智能分析\\n为您量身精选：${restName}，荣获${awardTxt}，坚持卓越品质与可持续美食体验。`);
+                        ? `AI 智能分析\\n為您精選綠色餐廳：${restName}，堅持高品質與可持續美食體驗。`
+                        : `AI 智能分析\\n为您精选绿色餐厅：${restName}，坚持高品质与可持续美食体验。`);
             } else {
                 rawNudge = currentLang === 'en'
-                    ? `Specially curated for you: ${restName}, recognized with ${awardTxt}, prioritizing exceptional quality and eco-friendly fine dining.`
+                    ? `Recommend the sustainable restaurant for you: ${restName}, prioritizing exceptional quality and eco-friendly dining experience.`
                     : (currentLang === 'zh-HK'
-                        ? `為您精選：${restName}，榮獲${awardTxt}，堅持卓越品質與可持續美食體驗。`
-                        : `为您精选：${restName}，荣获${awardTxt}，坚持卓越品质与可持续美食体验。`);
+                        ? `為您精選綠色餐廳：${restName}，堅持高品質與可持續美食體驗。`
+                        : `为您精选绿色餐厅：${restName}，坚持高品质与可持续美食体验。`);
             }
         }
 
-        // 處理段落換行與 AI 關鍵字高亮
         const nudgeEl = document.getElementById("modalAiRecNudgeText");
         if (nudgeEl) {
-            let formattedText = rawNudge.replace(/\\n/g, '<br>');
+            let formattedText = rawNudge.replace(/\\n|\n/g, '<br>');
             if (SHOW_AI_LABEL) {
                 formattedText = formattedText.replace(/(AI\s*Smart|AI\s*智能(推荐|分析)?|AI|智能算法|智能)/gi, function(match) {
                     return `<span class="ai-word-glow"><i class="fa-solid fa-wand-magic-sparkles"></i> ${match}</span>`;
@@ -929,14 +921,14 @@
     function copyParticipantID() {
         navigator.clipboard.writeText(currentPID).then(() => {
             hasCopiedID = true;
-            document.getElementById("btnCopyID").innerHTML = '<i class="fa-solid fa-check"></i> ' + (currentLang === 'en' ? 'Copied' : '已複製');
+            document.getElementById("btnCopyID").innerHTML = '<i class="fa-solid fa-check"></i> ' + (currentLang === 'en' ? 'Copied' : (currentLang === 'zh-HK' ? '已複製' : '已复制'));
             document.getElementById("btnCopyID").style.background = "#16a34a";
         });
     }
 
     function returnToHomePage() {
         if (!hasCopiedID) {
-            alert(currentLang === 'en' ? "Please copy your Participant ID first!" : "請先複製識別碼！");
+            alert(currentLang === 'en' ? "Please copy your Participant ID first!" : (currentLang === 'zh-HK' ? "請先複製識別碼！" : "请先复制识别码！"));
             return;
         }
         window.location.href = RETURN_HOME_URL;
@@ -1012,24 +1004,20 @@
     }
 
     function bindFilterTracking() {
-        // 1. 追蹤「重置所有」按鈕
         const resetBtn = document.getElementById("t_filter_reset");
         if (resetBtn) {
             resetBtn.addEventListener("click", () => trackFilterAction("resetAll"));
         }
 
-        // 2. 追蹤「人均預算滑塊」
         const priceSlider = document.getElementById("priceRange");
         if (priceSlider) {
             priceSlider.addEventListener("change", () => trackFilterAction("priceRange"));
         }
 
-        // 3. 追蹤「餐廳評級」Checkboxes
         document.querySelectorAll('input[name="star"]').forEach(cb => {
             cb.addEventListener("change", () => trackFilterAction(`star_${cb.value}`));
         });
 
-        // 4. 追蹤「地區分佈」Checkboxes
         const regionMap = {
             "香港岛": "region_hk",
             "九龙": "region_kln",
@@ -1043,7 +1031,6 @@
             });
         });
 
-        // 5. 追蹤「菜系風味」Checkboxes
         const cuisineMap = {
             "中式料理": "cuisine_chinese",
             "法式料理": "cuisine_french",
@@ -1057,7 +1044,6 @@
             });
         });
 
-        // 6. 追蹤「特色設施與認證」Checkboxes
         const facMap = {
             "filterPrivateRoom": "fac_privateRoom",
             "filterWindowSeat": "fac_windowSeat",
