@@ -559,12 +559,7 @@
                     }
                     // 根據最終確定的 ID 找出對應的餐廳物件
                     const matchedRest = allRests.find(r => r.id === Number(finalRecId)) || bestLocalMatch;
-
-                    if (resData.nudge_text && typeof resData.nudge_text === 'object') {
-                        finalNudges = normalizeApiNudges(matchedRest, resData.nudge_text, showAiLabel);
-                    } else {
-                        finalNudges = generateTrilingualNudge(matchedRest, showAiLabel);
-                    }
+                    finalNudges = normalizeApiNudges(matchedRest, resData.nudge_text, showAiLabel);
                 }
             } catch (e) {
                 console.log("Using local trilingual nudge fallback");
