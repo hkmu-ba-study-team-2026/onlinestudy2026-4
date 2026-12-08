@@ -13,7 +13,6 @@ async function getAiRecommendationsFromGemini(restaurantsList, preferences) {
         stars: r.stars,
         price: r.price,
         cuisine: r.cuisine || 'Fine Dining',
-        ecoAward: typeof r.ecoAward === 'object' ? r.ecoAward.en : (r.ecoAward || null)
     }));
 
     const prompt = `
