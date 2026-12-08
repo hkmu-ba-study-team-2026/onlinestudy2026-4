@@ -726,20 +726,6 @@
             ecoBox.style.display = "none";
         }
 
-        const badgeEl = document.getElementById("modalAiRecBadge");
-        if (badgeEl) {
-            if (SHOW_AI_LABEL) {
-                badgeEl.className = "ai-prominent-badge";
-                badgeEl.innerHTML = currentLang === 'en'
-                    ? '<i class="fa-solid fa-microchip"></i> 【AI Tailored Recommendation】'
-                    : (currentLang === 'zh-HK' ? '<i class="fa-solid fa-microchip"></i> 【AI 核心智能演算法】為您量身精準推薦' : '<i class="fa-solid fa-microchip"></i> 【AI 智能算法】为您量身精准推荐');
-            } else {
-                badgeEl.className = "";
-                badgeEl.style.cssText = "background:#f59e0b;color:#78350f;font-size:0.75rem;font-weight:800;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:6px;";
-                badgeEl.innerHTML = currentLang === 'en' ? '<i class="fa-solid fa-crown"></i> Curated Recommendation' : (currentLang === 'zh-HK' ? '<i class="fa-solid fa-crown"></i> 顧問精選推薦' : '<i class="fa-solid fa-crown"></i> 平台精选推荐');
-            }
-        }
-
         // 解析來自 localStorage 的三語 Nudge Text 物件
         let rawNudge = "";
         try {

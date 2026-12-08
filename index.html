@@ -465,7 +465,7 @@
         const cleanBody = (txt) => {
             if (!txt || typeof txt !== 'string') return "";
             return txt
-                .replace(/^(AI\s*Smart\s*Analysis|Tailored\s*specifically\s*for\s*you:|Specially\s*curated\s*for\s*you:|AI\s*智能分析|為您量身精選：|為您精選：|为您量身精选：|为您精选：)\s*/gi, "")
+                .replace(/^(AI\s*Smart\s*Analysis|Tailored\s*specifically\s*for\s*you:|Specially\s*curated\s*for\s*you:|AI\s*智能分析|為您精選：|為您精選：|为您精选：|为您精选：)\s*/gi, "")
                 .trim();
         };
 
