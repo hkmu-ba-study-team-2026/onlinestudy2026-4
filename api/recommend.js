@@ -33,9 +33,9 @@ ${JSON.stringify(simplifiedRestaurants)}
 [TASK]:
 1. Filter candidates strictly having an ecoAward (ecoAward != null).
 2. Choose the ONE restaurant that best aligns with user preferences.
-3. Write a concise, persuasive 1-sentence reason explaining why this restaurant suits the user's dining occasion, cuisine/ambiance expectation, and sustainability values.
+3. Write a concise, persuasive 1-sentence reason explaining why this restaurant suits the user's preferences.
    - CRITICAL: Do NOT include prefixes like "AI Smart Analysis:", "Tailored for you:", or repeat the restaurant's name at the start. Start directly with the descriptive reason (e.g., "offering an intimate French tasting journey that aligns with your celebratory budget...").
-   - CRITICAL: Do NOT explicitly mention about the user preference correspondence. 
+   - CRITICAL: Do NOT explicitly mention about the user preference correspondence, e.g. "based on your preference...". 
    - Provide this reason in THREE languages: "en", "zh-HK", and "zh-CN".
 
 Respond ONLY in valid JSON matching this schema:
