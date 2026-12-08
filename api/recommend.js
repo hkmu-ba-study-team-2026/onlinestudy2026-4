@@ -1,19 +1,10 @@
 const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || "").trim();
-const MODEL_NAME = "gemini-3.5-flash";
+const MODEL_NAME = "gemini-2.5-flash";
 
 async function getAiRecommendationsFromGemini(restaurantsList, preferences) {
     if (!GEMINI_API_KEY) {
         throw new Error("Missing GEMINI_API_KEY in environment variables.");
     }
-
-    const simplifiedRestaurants = (restaurantsList || []).map(r => ({
-        id: r.id,
-        name: typeof r.name === 'object' ? r.name.en : r.name,
-        region: r.region,
-        stars: r.stars,
-        price: r.price,
-        cuisine: r.cuisine || 'Fine Dining',
-    }));
 
     const prompt = `
 You are a professional Michelin restaurant recommendation assistant.
@@ -22,21 +13,19 @@ You are a professional Michelin restaurant recommendation assistant.
 The recommended restaurant MUST have an eco-friendly award or certification ("ecoAward" is NOT null).
 
 [USER PREFERENCES]:
-- Target Budget: HK$ ${preferences.budget_tier || 'Any'}
+- Desired Price Tier / Occasion: ${preferences.budget_tier || 'Any'}
 - Desired Region: ${preferences.preferred_region || 'Any'}
 - Desired Cuisine: ${preferences.preferred_cuisine || 'Any'}
 - Desired Facilities: ${JSON.stringify(preferences.facility_highlights || [])}
 
 [CANDIDATE RESTAURANTS]:
-${JSON.stringify(simplifiedRestaurants)}
+${JSON.stringify(restaurantsList)}
 
 [TASK]:
 1. Filter candidates strictly having an ecoAward (ecoAward != null).
-2. Choose the ONE restaurant that best aligns with user preferences.
+2. Choose the ONE restaurant that best matches the user's desired price tier (e.g. Low = economical/casual, Average = mid-range, Little Bit Above Average = refined/1-2 stars, Premium Expenditure = luxury/3 stars), region, cuisine, and facilities.
 3. Write a concise, persuasive 1-sentence reason explaining why this restaurant suits the user's preferences.
-   - CRITICAL: Do NOT include prefixes like "AI Smart Analysis:", "Tailored for you:", or repeat the restaurant's name at the start. Start directly with the descriptive reason (e.g., "offering an intimate French tasting journey...").
-   - CRITICAL: Do NOT mention reasons about sustainability or the ecoAwards of the restaurant, e.g. "eco-conscious", "eco-friendly",...
-   - CRITICAL: Do NOT explicitly mention about the user preference correspondence, e.g. "based on your preference...". 
+   - CRITICAL: Do NOT include prefixes like "AI Smart Analysis:", "Tailored for you:", or repeat the restaurant's name at the start. Start directly with the descriptive reason.
    - Provide this reason in THREE languages: "en", "zh-HK", and "zh-CN".
 
 Respond ONLY in valid JSON matching this schema:
@@ -86,11 +75,7 @@ Respond ONLY in valid JSON matching this schema:
 
     return {
         recommend_hotel_id: parsed.recommend_hotel_id || 46,
-        nudge_text: parsed.nudge_text || {
-            "en": "Specially curated for you featuring certified sustainable dining.",
-            "zh-HK": "為您精心甄選榮獲可持續認證的美饌典範。",
-            "zh-CN": "为您精心甄选荣获可持续认证的美馔典范。"
-        }
+        nudge_text: parsed.nudge_text || null
     };
 }
 
@@ -104,8 +89,7 @@ module.exports = async (req, res) => {
     if (req.method === "POST") {
         try {
             const { restaurants, preferences = {} } = req.body || {};
-            const list = restaurants || [];
-            const result = await getAiRecommendationsFromGemini(list, preferences);
+            const result = await getAiRecommendationsFromGemini(restaurants || [], preferences);
 
             return res.status(200).json({
                 recommend_hotel_id: result.recommend_hotel_id,
@@ -116,11 +100,7 @@ module.exports = async (req, res) => {
             return res.status(500).json({
                 error: err.message,
                 recommend_hotel_id: 46,
-                nudge_text: {
-                    "en": "Specially selected Roganic Hong Kong for you, featuring a Michelin Green Star and sustainable farm-to-table cuisine.",
-                    "zh-HK": "為您精選榮獲米芝蓮綠星的 Roganic Hong Kong，堅持新界有機農場直供與可持續微型菜園料理。",
-                    "zh-CN": "为您精选荣获米其林绿星的 Roganic Hong Kong，坚持新界本地有机农场直供与可持续微型菜园料理。"
-                },
+                nudge_text: null,
                 source: "Fallback"
             });
         }

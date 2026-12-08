@@ -432,23 +432,18 @@
         return ecoRests[Math.floor(Math.random() * ecoRests.length)];
     }
 
-    // 輔助函數：安全提取餐廳的名稱與環保認證資訊
     function extractRestInfo(rest) {
         const safeRest = rest || {};
         const nameEn = (typeof safeRest.name === 'object' && safeRest.name?.en) ? safeRest.name.en : (safeRest.name || "Roganic Hong Kong");
         const nameHk = (typeof safeRest.name === 'object' && safeRest.name?.['zh-HK']) ? safeRest.name['zh-HK'] : (safeRest.name || "Roganic Hong Kong");
         const nameCn = (typeof safeRest.name === 'object' && safeRest.name?.['zh-CN']) ? safeRest.name['zh-CN'] : (safeRest.name || "Roganic Hong Kong");
 
-        const awardEn = (typeof safeRest.ecoAward === 'object' && safeRest.ecoAward?.en) ? safeRest.ecoAward.en : "Certified Sustainable Dining";
-        const awardHk = (typeof safeRest.ecoAward === 'object' && safeRest.ecoAward?.['zh-HK']) ? safeRest.ecoAward['zh-HK'] : "獲香港可持續發展綠色餐飲最高級別環保認證";
-        const awardCn = (typeof safeRest.ecoAward === 'object' && safeRest.ecoAward?.['zh-CN']) ? safeRest.ecoAward['zh-CN'] : "获香港可持续发展绿色餐饮最高级别环保认证";
-
-        return { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn };
+        return { nameEn, nameHk, nameCn };
     }
 
     // 僅供非 AI 組別 (Group 1 & 3) 使用：統一固定句式模板
     function generateTrilingualNudge(rest, showAiLabel) {
-        const { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn } = extractRestInfo(rest);
+        const { nameEn, nameHk, nameCn } = extractRestInfo(rest);
 
         if (showAiLabel) {
             return {
@@ -465,9 +460,7 @@
         }
     }
 
-    // 專供 useRealAi 組別 (Group 0 & 2) 使用：
-    // 1. 優先保留後端 Gemini API 回傳的個性化推薦理由，並統一加上標準 Prefix；
-    // 2. 若後端 API 超時/離線，則依據用戶填寫的問卷偏好動態組合個性化推薦理由（絕不使用非 AI 組的固定模板）。
+    // 專供 useRealAi 組別 (Group 0 & 2) 使用：完全基於語意價格段標籤與偏好生成，不含數字價格比對
     function normalizeApiNudges(rest, apiNudgeObj, preferences, showAiLabel) {
         const cleanBody = (txt) => {
             if (!txt || typeof txt !== 'string') return "";
@@ -476,7 +469,7 @@
                 .trim();
         };
 
-        const { nameEn, nameHk, nameCn, awardEn, awardHk, awardCn } = extractRestInfo(rest);
+        const { nameEn, nameHk, nameCn } = extractRestInfo(rest);
 
         const regionMap = {
             "香港岛": { en: "Hong Kong Island", hk: "香港島", cn: "香港岛" },
@@ -490,14 +483,20 @@
             "日本料理": { en: "Japanese cuisine", hk: "日本料理", cn: "日本料理" },
             "意式料理": { en: "Italian cuisine", hk: "意式料理", cn: "意式料理" }
         };
+        const budgetLabelMap = {
+            "Low": { en: "casual dining", hk: "輕鬆便餐消費段", cn: "轻松便餐消费段" },
+            "Average": { en: "mid-range authentic dining", hk: "地道優質消費段", cn: "地道优质消费段" },
+            "Little Bit Above Average": { en: "refined dining", hk: "精緻品鑑消費段", cn: "精致品鉴消费段" },
+            "Premium Expenditure": { en: "luxury gastronomy", hk: "尊享頂奢消費段", cn: "尊享顶奢消费段" }
+        };
 
         const regObj = regionMap[preferences?.preferred_region] || { en: "Hong Kong", hk: "香港", cn: "香港" };
         const cuiObj = cuisineMap[preferences?.preferred_cuisine] || { en: "gastronomy", hk: "美饌", cn: "美馔" };
-        const budgetVal = preferences?.budget_tier ? `HK$ ${preferences.budget_tier}` : "";
+        const budObj = budgetLabelMap[preferences?.budget_tier] || { en: "preferred", hk: "理想消費段", cn: "理想消费段" };
 
-        const fallbackDynamicEn = `matching your preference for ${cuiObj.en} in ${regObj.en}${budgetVal ? ` within your ${budgetVal} budget` : ""}, offering an exceptional eco-conscious dining experience.`;
-        const fallbackDynamicHk = `精準契合您對${regObj.hk}${cuiObj.hk}及${budgetVal ? `${budgetVal} 預算` : "用餐氛圍"}的期待，帶來兼顧環保理念的高水準饗宴。`;
-        const fallbackDynamicCn = `精准契合您对${regObj.cn}${cuiObj.cn}及${budgetVal ? `${budgetVal} 预算` : "用餐氛围"}的期待，带来兼顾环保理念的高水准飨宴。`;
+        const fallbackDynamicEn = `matching your preference for ${cuiObj.en} in ${regObj.en} within the ${budObj.en} tier, offering an exceptional eco-conscious dining experience.`;
+        const fallbackDynamicHk = `精準契合您對${regObj.hk}${cuiObj.hk}及${budObj.hk}的期待，帶來兼顧環保理念的高水準饗宴。`;
+        const fallbackDynamicCn = `精准契合您对${regObj.cn}${cuiObj.cn}及${budObj.cn}的期待，带来兼顾环保理念的高水准飨宴。`;
 
         const bodyEn = cleanBody(apiNudgeObj?.en) || fallbackDynamicEn;
         const bodyHk = cleanBody(apiNudgeObj?.["zh-HK"]) || fallbackDynamicHk;
@@ -505,15 +504,15 @@
 
         if (showAiLabel) {
             return {
-                "en": `AI Smart Analysis\nTailored specifically for you: ${nameEn}, prioritizing exceptional quality and eco-friendly fine dining, ${bodyEn}`,
-                "zh-HK": `AI 智能分析\n為您量身精選：${nameHk}，堅持卓越品質與可持續美食體驗，${bodyHk}`,
-                "zh-CN": `AI 智能分析\n为您量身精选：${nameCn}，坚持卓越品质与可持续美食体验，${bodyCn}`
+                "en": `AI Smart Analysis\nTailored specifically for you: ${nameEn} — ${bodyEn}`,
+                "zh-HK": `AI 智能分析\n為您量身精選：${nameHk}——${bodyHk}`,
+                "zh-CN": `AI 智能分析\n为您量身精选：${nameCn}——${bodyCn}`
             };
         } else {
             return {
-                "en": `Specially curated for you: ${nameEn}, prioritizing exceptional quality and eco-friendly fine dining, ${bodyEn}`,
-                "zh-HK": `為您精選：${nameHk}，堅持卓越品質與可持續美食體驗，${bodyHk}`,
-                "zh-CN": `为您精选：${nameCn}，坚持卓越品质与可持续美食体验，${bodyCn}`
+                "en": `Specially curated for you: ${nameEn} — ${bodyEn}`,
+                "zh-HK": `為您精選：${nameHk}——${bodyHk}`,
+                "zh-CN": `为您精选：${nameCn}——${bodyCn}`
             };
         }
     }
@@ -527,8 +526,11 @@
         const formData = new FormData(event.target);
         const selectedFacilities = Array.from(document.querySelectorAll('input[name="facility_highlight"]:checked')).map(cb => cb.value);
 
+        // 直接保存文字消費段標籤 ("Low", "Average", "Little Bit Above Average", "Premium Expenditure")
+        const budgetTierStr = (formData.get("budget_tier") || "").trim();
+
         const surveyResponses = {
-            budget_tier: parseInt(formData.get("budget_tier"), 10),
+            budget_tier: budgetTierStr,
             preferred_region: formData.get("preferred_region"),
             preferred_cuisine: formData.get("preferred_cuisine"),
             facility_highlights: selectedFacilities,
@@ -549,12 +551,11 @@
             const ecoCandidates = allRests.filter(r => Boolean(r.ecoAward) || Boolean(r.hasSustainable));
             const pool = ecoCandidates.length > 0 ? ecoCandidates : allRests;
 
+            // 本地備援評分（僅比對地區、菜系與設施，完全移除硬性數字價格換算）
             let scoredRests = pool.map(r => {
                 let score = 0;
-                if (r.region === surveyResponses.preferred_region) score += 40;
-                if (r.cuisine === surveyResponses.preferred_cuisine) score += 35;
-                if (r.price <= surveyResponses.budget_tier) score += 25;
-                else score -= Math.min(30, Math.round((r.price - surveyResponses.budget_tier) / 50));
+                if (r.region === surveyResponses.preferred_region) score += 50;
+                if (r.cuisine === surveyResponses.preferred_cuisine) score += 40;
                 selectedFacilities.forEach(fKey => { if (r[fKey]) score += 10; });
                 return { rest: r, score: score };
             });
@@ -563,17 +564,26 @@
             const bestLocalMatch = scoredRests[0] ? scoredRests[0].rest : (pool[0] || { id: 46, name: "Roganic Hong Kong" });
             finalRecId = bestLocalMatch.id;
 
-            // 初始化為基於偏好的動態個性化文案（僅使用 normalizeApiNudges）
+            // 初始化為基於語意偏好的動態文案
             finalNudges = normalizeApiNudges(bestLocalMatch, null, surveyResponses, showAiLabel);
 
-            // 嘗試呼叫後端 API
+            // 精簡傳給 AI 的候選餐廳清單（僅提供語意星級與價格段參考，供 AI 自行匹配用戶想要的價格段）
+            const lightweightPool = pool.map(r => ({
+                id: r.id,
+                name: typeof r.name === 'object' ? r.name.en : r.name,
+                region: r.region,
+                cuisine: r.cuisine,
+                price_range_reference: `HK$${r.price} (${r.stars === 5 ? 'Luxury/Premium' : r.stars === 4 ? 'Upper-Mid/Refined' : r.stars === 3 ? 'Mid-Range/Quality' : 'Casual/Economical'})`,
+                ecoAward: typeof r.ecoAward === 'object' ? r.ecoAward.en : r.ecoAward
+            }));
+
             const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 12000);
+            const timeout = setTimeout(() => controller.abort(), 15000);
             try {
                 const response = await fetch("/api/recommend", {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ restaurants: pool, preferences: surveyResponses }),
+                    body: JSON.stringify({ restaurants: lightweightPool, preferences: surveyResponses }),
                     signal: controller.signal
                 });
 
@@ -586,7 +596,7 @@
                     finalNudges = normalizeApiNudges(matchedRest, resData.nudge_text || null, surveyResponses, showAiLabel);
                 }
             } catch (e) {
-                console.log("API timeout/offline: using normalizeApiNudges dynamic fallback");
+                console.log("API timeout/offline: using semantic fallback nudge");
             } finally {
                 clearTimeout(timeout);
             }
@@ -596,7 +606,6 @@
             finalNudges = generateTrilingualNudge(randomEcoRest, showAiLabel);
         }
 
-        // 本地儲存多語言 Nudge
         localStorage.setItem('participantGroup', assignedGroup.toString());
         localStorage.setItem('showAiLabel', showAiLabel ? "true" : "false");
         localStorage.setItem('ai_recommended_restaurant_id', finalRecId.toString());
@@ -606,7 +615,6 @@
         const submitDate = new Date();
         const durationSec = Math.max(0, Math.round((submitDate.getTime() - new Date(surveyEntryTime).getTime()) / 1000));
 
-        // 寫入 Firebase
         if (typeof db !== 'undefined' && db) {
             try {
                 await db.ref('survey_responses').push({
@@ -620,7 +628,6 @@
                     submittedAtISO: submitDate.toISOString(),
                     durationSeconds: durationSec,
                     aiRecommendedRestaurantId: finalRecId,
-                    // 記錄三種語言全部的 Nudge Text
                     nudgeContent: finalNudges.en || finalNudges['zh-CN'],
                     nudge_text_en: finalNudges.en || "",
                     nudge_text_zh_hk: finalNudges['zh-HK'] || "",
