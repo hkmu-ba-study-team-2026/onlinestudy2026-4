@@ -26,6 +26,7 @@ ${JSON.stringify(restaurantsList)}
 2. Choose the ONE restaurant that best matches the user's desired price tier (e.g. Low = economical/casual, Average = mid-range, Little Bit Above Average = refined/1-2 stars, Premium Expenditure = luxury/3 stars), region, cuisine, and facilities.
 3. Write a concise, persuasive 1-sentence reason explaining why this restaurant suits the user's preferences.
    - CRITICAL: Do NOT include prefixes like "AI Smart Analysis:", "Tailored for you:", or repeat the restaurant's name at the start. Start directly with the descriptive reason.
+   - CRITICAL: Do NOT mention about sustainability or ecoAward of the restaurant.
    - Provide this reason in THREE languages: "en", "zh-HK", and "zh-CN".
 
 Respond ONLY in valid JSON matching this schema:
